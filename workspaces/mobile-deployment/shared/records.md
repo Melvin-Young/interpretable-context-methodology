@@ -9,6 +9,7 @@ Start every record with these fields, carrying their last verified values forwar
 | Field | Contents |
 | --- | --- |
 | Run | Slug, service, goal and mode, either practice, rehearsal or live |
+| Targets | For each primary journey, carry the scope’s observation window, attempt count, p95 time limit, cost ceiling and zero-repair requirement through every stage |
 | Source | Repository, reviewed revision, tested base and build inputs |
 | Candidate | Immutable artifact identifier or digest and build receipt |
 | Target | Named environment, configuration revision, schema and infrastructure version |

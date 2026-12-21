@@ -19,7 +19,7 @@ Prepare one identifiable build that can be promoted without an unnecessary rebui
 2. Collect one artifact, its inputs, an independently retrievable rollback version and their receipts.
 3. Compare the proposed staging operation with the current authorization and shared capacity.
 4. In the allowed environment, stage the artifact and verify its identity, data boundary and writer state.
-5. Map required checks to matching results. Run the missing, affected checks through the approved pipeline.
+5. Map required checks to matching results. Run the missing, affected checks through the approved pipeline. A server upgrade needs fresh restart and restore evidence for that build.
 6. Audit the result, name uncovered changes and save the candidate.
 
 ## Checkpoints
@@ -35,7 +35,7 @@ Prepare one identifiable build that can be promoted without an unnecessary rebui
 | Identity | Source and immutable artifact are both evidenced |
 | Containment | The original writer is intact and the staged copy cannot deliver work |
 | Coverage | Every required check has matching evidence or an explicit gap |
-| Recovery | A compatible previous build and tested recovery position are identified |
+| Recovery | Previous build, tested recovery position and compatible restore evidence are identified. For a changed server, verify the new build after restart and restore |
 
 ## Outputs
 

@@ -15,7 +15,7 @@ Identify what a person must still be able to do after one handover.
 ## Process
 
 1. Derive the slug and mode from the chosen item. Reuse decisions the owner already made.
-2. Identify the operator, users, visible outcome, relevant devices and dependencies.
+2. Identify the operator, users, visible outcome, relevant devices and dependencies. Set the observation window and measurable targets for each primary journey now.
 3. Map current writers, outstanding work, recovery evidence and last reversible point.
 4. Show the proposed boundary only if it would change the request or needs new authority.
 5. Audit the scope. Record unresolved inputs as holds with an owner and next action.
@@ -32,6 +32,7 @@ Identify what a person must still be able to do after one handover.
 | Check | Pass condition |
 | --- | --- |
 | Observable result | A person can identify success and failure without a console |
+| Targets | Record k for consecutive passes, timing endpoints and p95 limit, cost per completed run and zero repairs. Flag unknown targets before staging |
 | Reversibility | Every writable store and scheduled producer has a named owner or a hold |
 | Authority | Private data, external actions and excluded work are identified |
 
@@ -39,4 +40,4 @@ Identify what a person must still be able to do after one handover.
 
 | Artifact | Location | Format |
 | --- | --- | --- |
-| Scope | `output/[slug]-scope.md` | Working record with journeys, dependencies, exclusions and recovery limits |
+| Scope | `output/[slug]-scope.md` | Working record with journeys, targets, dependencies, exclusions and recovery limits |

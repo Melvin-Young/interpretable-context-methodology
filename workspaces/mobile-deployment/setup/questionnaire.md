@@ -1,6 +1,6 @@
 # Setup
 
-Make a private copy of the workspace before setup. Offer **Use defaults** once, or let the operator select the answers below in one pass. Use the named choices as buttons. Skip any choice already established by the operator. A default never gives permission to act.
+Before setup, copy the workspace into a private directory outside any repository or synced public folder. Keep all operational records there. Offer **Use defaults** once, or let the operator select the answers below in one pass. Use the named choices as buttons. Skip any choice already established by the operator. A default never gives permission to act.
 
 1. Which devices must complete routine actions?
    - **Phone and tablet** (default) · **Phone only** · **Tablet only**
@@ -10,7 +10,7 @@ Make a private copy of the workspace before setup. Offer **Use defaults** once, 
    - Set `REVIEW_POLICY` in [the operating policy](../shared/policy.md). In both modes, follow any additional checks or approvals the destination requires.
 3. How long should a successful move be observed?
    - **Seven full days** (default) · **Fourteen full days** · **The longer period required by the target**
-   - Set `OBSERVATION_WINDOW` in [the operating policy](../shared/policy.md). Use any longer mandatory period.
+   - Set `OBSERVATION_WINDOW` in [the operating policy](../shared/policy.md). Record the actual number of full days, such as 7 or 14. Resolve any longer mandatory period from destination policy before starting the clock. An unknown duration cannot prove completion.
 
 ## Finish
 

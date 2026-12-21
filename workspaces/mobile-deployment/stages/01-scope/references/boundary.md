@@ -8,6 +8,8 @@ List the existing backup and the last time someone restored it independently. A 
 
 Write a short acceptance sentence for each journey. For example, a saved item remains saved on the other device after reconnecting. A visitor can see the public entrance but cannot read a private title or download a file.
 
+Use the existing service objective or the owner’s agreed target. Record how many consecutive independent attempts must pass, when timing starts and stops, the p95 limit, the cost ceiling and currency per completion, and the requirement for zero manual repairs. Include the sample size and observation window. If a value is missing, mark it unknown and name who can resolve it. Never choose a limit after seeing the result.
+
 Separate the change from adjacent work. An unrelated site launch or cleanup should not delay a reader handover. Preserve the original host until recovery evidence, the observation window and owner acceptance are complete.
 
 ## Practice
@@ -17,6 +19,7 @@ Use a fictional reading service called **Evening edition**. No network request, 
 | Input | Sample observation |
 | --- | --- |
 | Goal | A phone save survives a move from blue to green and appears on the tablet |
+| Practice targets | Seven days, all three independent saves succeed, p95 tap to confirmed save at most two seconds over 20 saves, at most USD 0.01 per completion, zero manual repairs |
 | Current writer | Blue at position 40, previous build R7, independently restored in isolation |
 | Candidate | Revision C8, base B4, artifact R8, configuration K2, schema S1, rules P3 |
 | Rehearsal | R8 is staged privately on green, writers paused. Matching CI passed and rollback to R7 preserved position 40 |
@@ -24,6 +27,6 @@ Use a fictional reading service called **Evening edition**. No network request, 
 | Devices | A save on the phone survives reconnect. The tablet sees it. A stale dismissal leaves it saved. The anonymous page reveals no title |
 | Decision | The simulated owner chooses **Promote R8**. Blue pauses after position 41. Green catches up and becomes the sole writer |
 | Ambiguity | The first response is lost. Reading the destination shows operation A1 once, R8 active, blue paused and green at position 41 |
-| Observation | Seven full days of matching saves and expected daily issues, no duplicate deliveries and an independent recovery check. Simulated owner accepts |
+| Observation | Seven full days. All three independent saves pass. Across 20 saves p95 is 1.4 seconds, total cost USD 0.12, or USD 0.006 per save. Zero repairs, lost writes or duplicate deliveries. Expected issues arrive. Recovery checked. Simulated owner accepts |
 
 Repeat with one changed input. If configuration is now K3, the old permission is invalid. The correct result is a hold pending the affected checks and a new decision. If the operation already started before the connection failed, look it up first.

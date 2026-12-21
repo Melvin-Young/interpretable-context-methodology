@@ -4,6 +4,8 @@
 
 Use the existing release pipeline and the authorized staging target. Prefer promoting the same build to rebuilding it. When staging is available, do not create a parallel test environment. Keep the old service authoritative. Prepare one immutable build for the intended operating system and architecture. Record its digest or immutable release ID alongside its source, dependency lock, build configuration and tool versions. A branch name or a successful launch request cannot identify the resulting bytes.
 
+For a downloaded package, compare its digest with the publisher’s release record obtained independently of the archive. An adjacent checksum alone cannot prove its source. For a provider build, read the immutable ID and source revision back from the build service. Stop a mismatched candidate.
+
 Stage it privately with synthetic inputs, no live subscriptions, no scheduled jobs and outbound delivery disabled. Limit CPU, memory and runtime on shared machines. Verify existing services before and after. A smoke test that removes the temporary process can still identify the exact reusable package. A later installation, capacity check and restore have separate evidence.
 
 If the provider builds environment-specific values into its output, changing them produces a new candidate. If staging cannot promote an identical artifact, name the new artifact and repeat the checks that depend on the changed output. Never transfer private data without separate authority and a verified recovery copy.
@@ -18,7 +20,8 @@ Use the existing continuous integration (CI) jobs as the primary evidence for un
 | Same build, new data position | Code and compatible configuration checks | Delta, history, pending jobs, restore and one writer |
 | New permission or routing rule | Unaffected artifact checks | Identity, access, denial, delivery and rollback |
 | New source, base, dependencies or build flags | Only evidence demonstrably independent of that change | Required CI, candidate identity, review and affected journeys |
-| New client or upstream package | Unchanged service logic | Actual integration behavior on both devices |
+| New client, unchanged server | Unchanged service logic | Actual integration behavior on both devices |
+| New server version or runtime dependency | Only checks independent of the changed artifact and runtime | Confirm the new artifact, start and restart it on the target, restore a compatible copy with delivery off, verify persistent storage, service isolation and queued work, reconnect a device and verify rollback compatibility |
 
 Run the touched package’s compile, type and lint checks. Pick three to five product journeys or contracts that can disprove the release claim. Cover the integration at the boundary you own. Leave vendor suites with the vendor and full project suites in CI. Preserve observed failures and establish the user impact. Remove a product test only after naming the guarantee that replaces it. Count avoided repeat executions separately from unique coverage.
 

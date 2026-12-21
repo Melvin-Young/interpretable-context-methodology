@@ -2,13 +2,13 @@
 
 ## Observe
 
-Start the observation window when the new service and its owner are independently confirmed. If the goal is independence from a laptop, verify the old machine is unavailable throughout the test. Preserve evidence of real use, a client reconnect, a fresh scheduled result and any required review or approval. Mark coverage gaps. Never shorten the window because a lab test passed.
+Start the observation window when the new service and its owner are independently confirmed. If the goal is independence from a laptop, verify no journey depends on it during the test. Retain the recovery copy. When the goal requires powering off a device, preserve an independent recovery path before starting. Preserve evidence of real use, a client reconnect, a fresh scheduled result and any required review or approval. Mark coverage gaps. Never shorten the window because a lab test passed.
 
 Compare availability, response time, memory pressure and other services against their agreed baseline. Check storage growth, freshness, queued work and the ability to recover. A quiet day with no eligible work cannot prove that a scheduled action was delivered.
 
 ## Decide whether to keep the change
 
-Agree on the primary journey, the observation window and the limits before staging. Use normal traffic and authorized trials. Separate simulated results from live outcomes. Do not replay vendor tests to fill a sample.
+Use the journey, window and limits carried from scope. Missing targets stay unknown. Use normal traffic and authorized trials. Separate simulated results from live outcomes. Do not replay vendor tests to fill a sample.
 
 | Measure | Record and compare |
 | --- | --- |
@@ -21,11 +21,11 @@ Keep the change when the primary journey meets its targets through the full wind
 
 ## Recover
 
-Before authorizing a rollback, compare the old and new data positions. Identify any side effects that cannot be reversed, such as sent messages and merged changes. Explain exactly which version, route and writers the action changes.
+Before authorizing a rollback, compare the old and new data positions. Identify any side effects that cannot be reversed, such as sent messages and merged changes. Explain exactly which version, route and writers the action changes. Keep the old writer disabled until the active writer is confirmed stopped and the final positions match.
 
 | Situation | Recovery boundary |
 | --- | --- |
-| No new writes and compatible schema | Restore the previous artifact and writer under the approved procedure |
+| No new writes and compatible schema | Confirm the new writer has stopped and both positions still match before restoring the previous artifact and sole writer |
 | New writes with a verified return path | Pause the current writer, replay the delta exactly once and compare before returning traffic |
 | Diverged history or incompatible schema | Preserve both copies, stop the switch and request a reconciliation decision |
 | Uncertain external result | Read the provider's record before any retry or compensation |

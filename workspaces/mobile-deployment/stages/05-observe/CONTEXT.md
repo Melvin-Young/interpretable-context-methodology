@@ -6,16 +6,16 @@ Confirm sustained operation or recover without losing changes.
 
 | Source | File/Location | Section/Scope | Why |
 | --- | --- | --- | --- |
-| Promotion | [Promotion records](../04-promote/output/) | `[slug]-promotion.md` for this change | Establish the actual last operation |
+| Promotion | [Promotion records](../04-promote/output/) | `[slug]-promotion.md` including the targets carried from scope | Establish the actual last operation |
 | Policy | [Operating policy](../../shared/policy.md) | Defaults and Permissions | Confirm duration and authority |
 | Format | [Working records](../../shared/records.md) | Outcomes | Select an accurate result |
-| Guide | [Acceptance and recovery](references/acceptance.md) | Observe, Recover and Close | Check service and data continuity |
+| Guide | [Acceptance and recovery](references/acceptance.md) | Observe, Decide whether to keep the change, Recover and Close | Check service and data continuity |
 | Operator | Independent records | Health, writes, scheduled work, recovery and device use | Support the disposition |
 
 ## Process
 
 1. Classify the promotion. Preserve a hold or an unknown result without starting the clock.
-2. For a verified switch, compare consecutive successes, p95 latency, cost per completed run and manual repairs against the agreed goals over the observation interval.
+2. For a verified switch, compare consecutive successes, p95 latency, cost per completed run and manual repairs against the targets recorded in scope over the observation interval.
 3. If service fails, establish which writer accepted the latest change and present recovery options.
 4. Record the owner's decision and verify its effect, including any reconciled writes.
 5. Audit the evidence and save a terminal report or a pending result with a review date.
