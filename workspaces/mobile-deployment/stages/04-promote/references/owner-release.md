@@ -23,15 +23,23 @@ A host migration can offer **Promote** without a code merge. Where policy joins 
 
 ## Transfer ownership
 
-Reserving an operation records intent only. Check that the chosen pipeline can delay activation until the old writer is stopped. An automatic deployment that starts a new writer immediately cannot use this path.
+A release is stateless only when it has no writable state, pending work, background producer or delivery responsibility to transfer. A server without a screen can still own data and jobs. When in doubt, treat it as stateful.
+
+The reservation records intent only. **Hold** if any path, including an automatic deployment independent of the merge, could enable the destination early. Use a pipeline with activation deferred or obtain separate authority to disable the trigger before proceeding.
 
 1. Confirm a tested recovery point. Keep the destination unable to write or deliver. Pause the source writer, schedulers and consumers. Prevent an automatic restart from reclaiming ownership.
 2. Verify the pause independently, let accepted work finish and capture the final durable position. Copy only the remaining changes and reconcile positions, counts and queued operations.
 3. If the pause or comparison is uncertain, keep the destination disabled. Record both positions and reconcile before continuing. A failed or missing response cannot authorize either writer.
-4. On a match, activate the approved destination and confirm exactly one writer, scheduler, consumer or polling loop per responsibility. Keep the old host available for recovery with writes disabled.
+4. Record the matching positions and hand back to the activation step. Keep the old host available with writes disabled.
 
-**Resume previous writer** is a separate recovery decision for a stalled switch. First cancel or fence any pending activation and independently verify the destination is disabled, never accepted writes and cannot start later. Confirm the source still holds the last accepted position. On approval, resume only the original writer and verify ownership and one readback. If the destination accepted changes, use the recovery procedure in Observe before resuming.
+## Stalled switch
+
+Keep the destination disabled while reconciling the operation. Cancel or prevent pending activation, verify independently that no delayed job can start it and compare the accepted writes on both sides.
+
+- If the destination never wrote and the original has the last accepted position, offer **Resume previous writer** as a separate recovery decision. On approval, start the original owner alone and verify one readback.
+- If the destination accepted writes, stop it under the recovery plan, preserve both histories and replay its delta exactly once into a compatible prior store. Compare positions and pending operations before authorizing any single writer to resume.
+- If the outcome is unclear or the histories diverge, keep both sides read-only. Record both positions and request reconciliation. Do not route traffic back on an assumption.
 
 ## Verify
 
-Read the actual running version, route, last accepted write, health and one representative user result. Check unrelated services for impact. If the target is inconsistent, stop new writes where authorized and escalate with both positions. Repointing traffic alone cannot recover writes that only exist on the new host.
+Confirm exactly one writer, scheduler, consumer or polling loop for each responsibility. Read the actual running version, route, last accepted write, health and one representative user result. Check unrelated services for impact. If the target is inconsistent, stop new writes where authorized and escalate with both positions. Repointing traffic alone cannot recover writes that only exist on the new host.

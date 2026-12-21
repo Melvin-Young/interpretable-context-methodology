@@ -8,7 +8,7 @@ List the existing backup and the last time someone restored it independently. A 
 
 Write a short acceptance sentence for each journey. For example, a saved item remains saved on the other device after reconnecting. A visitor can see the public entrance but cannot read a private title or download a file.
 
-Use the existing service objective or the owner’s agreed target. Record how many consecutive independent attempts must pass, when timing starts and stops, the p95 limit, the cost ceiling and currency per completion, and the requirement for zero manual repairs. Include the sample size and observation window. If a value is missing, mark it unknown and name who can resolve it. Never choose a limit after seeing the result.
+Use the existing service objective or the owner’s agreed target. Record how many consecutive independent attempts must pass, when timing starts and stops, the p95 limit, the cost ceiling and currency per completion, and the requirement for zero manual repairs. Include the sample size. Start with the configured observation window and apply any longer mandatory period. Carry the resolved number of full days forward unchanged. A later policy change requires reassessment. If a value is missing, mark it unknown and name who can resolve it. Never choose a limit after seeing the result.
 
 Separate the change from adjacent work. An unrelated site launch or cleanup should not delay a reader handover. Preserve the original host until recovery evidence, the observation window and owner acceptance are complete.
 
