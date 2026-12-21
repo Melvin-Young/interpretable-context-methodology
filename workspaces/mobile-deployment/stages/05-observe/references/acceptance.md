@@ -6,6 +6,19 @@ Start the observation window when the new service and its owner are independentl
 
 Compare availability, response time, memory pressure and other services against their agreed baseline. Check storage growth, freshness, queued work and the ability to recover. A quiet day with no eligible work cannot prove that a scheduled action was delivered.
 
+## Decide whether to keep the change
+
+Agree on the primary journey, the observation window and the limits before staging. Use normal traffic and authorized trials. Separate simulated results from live outcomes. Do not replay vendor tests to fill a sample.
+
+| Measure | Record and compare |
+| --- | --- |
+| Reliability, `pass^k` | Choose k in advance. Require all k independent attempts at the same journey to succeed without an operator repair. Keep failed attempts in the record. A retry cannot convert the original attempt into a pass. |
+| p95 latency | Time each tap through independently confirmed state. Sort the durations and use rank ⌈0.95 × n⌉, counting from one. Report sample count, failures and timeouts alongside p95. Compare like devices and modes. |
+| Cost per run | Divide all measured cost in the window, including failures and retries, by successful completions. Record incremental hosting separately. Zero completions or missing prices mean unknown. |
+| State integrity | Require zero manual repairs, lost acknowledgments, duplicate effects and unauthorized reads. Compare both ends of each write. |
+
+Keep the change when the primary journey meets its targets through the full window. If data, access or the primary journey fails, contain the affected operation and use the recovery boundary below. Record lesser misses for follow-up. Report insufficient evidence as pending. Never roll back a writer blindly.
+
 ## Recover
 
 Before authorizing a rollback, compare the old and new data positions. Identify any side effects that cannot be reversed, such as sent messages and merged changes. Explain exactly which version, route and writers the action changes.

@@ -2,7 +2,7 @@
 
 ## Staging
 
-Use the existing release pipeline. Keep the old service authoritative. Prepare one immutable build for the intended operating system and architecture. Record its digest or immutable release ID alongside its source, dependency lock, build configuration and tool versions. A branch name or a successful launch request cannot identify the resulting bytes.
+Use the existing release pipeline and the authorized staging target. Prefer promoting the same build to rebuilding it. When staging is available, do not create a parallel test environment. Keep the old service authoritative. Prepare one immutable build for the intended operating system and architecture. Record its digest or immutable release ID alongside its source, dependency lock, build configuration and tool versions. A branch name or a successful launch request cannot identify the resulting bytes.
 
 Stage it privately with synthetic inputs, no live subscriptions, no scheduled jobs and outbound delivery disabled. Limit CPU, memory and runtime on shared machines. Verify existing services before and after. A smoke test that removes the temporary process can still identify the exact reusable package. A later installation, capacity check and restore have separate evidence.
 
@@ -20,12 +20,12 @@ Use the existing continuous integration (CI) jobs as the primary evidence for un
 | New source, base, dependencies or build flags | Only evidence demonstrably independent of that change | Required CI, candidate identity, review and affected journeys |
 | New client or upstream package | Unchanged service logic | Actual integration behavior on both devices |
 
-Do not recreate a vendor's test suite. Run a focused upstream case when a version change or incident warrants it. Preserve any actual failure and determine whether it affects a user journey. Remove a product test only after naming the guarantee that replaces it. Count savings as avoided repeat executions, separately from unique coverage.
+Run the touched package’s compile, type and lint checks. Pick three to five product journeys or contracts that can disprove the release claim. Cover the integration at the boundary you own. Leave vendor suites with the vendor and full project suites in CI. Preserve observed failures and establish the user impact. Remove a product test only after naming the guarantee that replaces it. Count avoided repeat executions separately from unique coverage.
 
 ## TypeScript
 
 Keep orchestration instructions in Markdown. For new TypeScript at process, file, network or deployment boundaries, use the project's pinned [Effect](https://effect.website/docs/v3/error-management/expected-errors/) version. Represent expected failures as typed outcomes. Keep time, storage and provider calls behind injectable services. Run effects at the application boundary. Keep pure transformations small and explicit.
 
-Use the repository's lint policy. If it has none, start by reporting [classic cyclomatic complexity](https://eslint.org/docs/latest/rules/complexity/) above 10 per changed function. This is a local proposal. Effect does not prescribe that value in its [v3.22.4 configuration](https://github.com/Effect-TS/effect/blob/effect%403.22.4/eslint.config.mjs). Record the metric and baseline before changing enforcement. Review long decision trees by outcome. Preserve checks for duplicate writes, partial failure and recovery even when a type rules out a malformed input.
+Use the repository's lint policy. Report [cyclomatic complexity](https://eslint.org/docs/latest/rules/complexity/) for changed functions with the rule variant and prior measurement. The [Effect v3.22.4 lint configuration](https://github.com/Effect-TS/effect/blob/effect%403.22.4/eslint.config.mjs) sets no numeric ceiling. Do not introduce one on its behalf. Split independent outcomes where that clarifies ownership or recovery. Typed errors can replace redundant shape checks. Retain runtime validation of external inputs and evidence for duplicate writes, partial failure and recovery.
 
 Never retry a release simply because a transport failed. A timeout after dispatch is an unknown outcome. Read the original operation before taking another action.

@@ -15,7 +15,7 @@ Follow the user action through to the state that another device can observe.
 ## Process
 
 1. Match the candidate and target. If a required subject is missing, preserve the hold.
-2. Choose the journeys tied to the scope and any risks recorded in the candidate.
+2. Choose three to five journeys or contracts for the change. Use the risks in the scope to decide which outcomes matter.
 3. Exercise the ordinary action and a lost response using permitted test data.
 4. Read the result independently. Try the same operation from a stale view.
 5. Record typed characters, intentional decisions, navigation and operating system prompts separately.
@@ -29,7 +29,7 @@ Follow the user action through to the state that another device can observe.
 | Behavior | One accepted action produces one durable effect or a visible, recoverable hold |
 | Accessibility | Routine decisions need zero typed characters |
 | Negative cases | Stale, unauthorized or duplicate input cannot cause an unintended change |
-| Coverage | Any absent required physical test prevents live eligibility |
+| Coverage | Name untested paths. Escalate missing evidence for data integrity, access isolation or a primary journey. Track lesser gaps separately |
 
 ## Outputs
 
