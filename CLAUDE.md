@@ -16,6 +16,7 @@ model-workspace-protocol/
 └── workspaces/
     ├── script-to-animation/           (content idea -> animated video)
     ├── course-deck-production/        (unstructured material -> course PowerPoints)
+    ├── mobile-deployment/             (prepare and verify a release from a phone or tablet)
     └── workspace-builder/             (builds new MWP workspaces)
 ```
 
@@ -25,6 +26,7 @@ model-workspace-protocol/
 |-----------------|-------|
 | Create content with script-to-animation | `workspaces/script-to-animation/CLAUDE.md` |
 | Build course slide decks from source material | `workspaces/course-deck-production/CLAUDE.md` |
+| Prepare, verify or recover a mobile-managed deployment | `workspaces/mobile-deployment/CLAUDE.md` |
 | Build a new workspace for any domain | `workspaces/workspace-builder/CLAUDE.md` |
 | Read the full MWP specification | `_core/CONVENTIONS.md` |
 | Understand the placeholder system | `_core/placeholder-syntax.md` |
